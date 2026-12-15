@@ -1,0 +1,19 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Say hello
+        run: echo 'Hello from CI'
+      - name: system info
+        run: |
+          uname -a
+          cat /etc/os-release
+          nproc
+          free -h
+          df -h
